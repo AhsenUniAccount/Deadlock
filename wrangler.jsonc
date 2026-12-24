@@ -4,6 +4,12 @@
   "name": "deadstats",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
+  // Served at deadstats.org; the workers.dev address stays on alongside it.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "deadstats.org", "custom_domain": true },
+    { "pattern": "www.deadstats.org", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

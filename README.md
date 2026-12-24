@@ -6,7 +6,7 @@
 
 DeadStats is a free stats site for [Deadlock](https://store.steampowered.com/app/1422450/Deadlock/). Search a Steam name and it explains your games in plain English: how your lane went, when the lead swung, what your deaths cost, and how your stats compare with other players at your rank. An optional AI coach writes a fuller review of any match.
 
-**Live site:** https://deadstats.ahsenjauhar.workers.dev (moving to `deadstats.org`)
+**Live site:** https://deadstats.org (also at https://deadstats.ahsenjauhar.workers.dev)
 
 ![DeadStats landing page](docs/screenshots/landing.png)
 

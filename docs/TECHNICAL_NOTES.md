@@ -84,7 +84,7 @@ The Worker uses the same `public/js/core/common.js` request helper for the AI co
 - `public/js/core/live-stats.js`: pure scouting, rank percentile, recommendation guards and stream state normalization.
 - `docs/LIVE_MATCH_ANALYSIS.md`: verified API contract, provisional model, failure behavior, backtest and implementation limits.
 - `scripts/backtest-live.mjs`, `docs/live-backtest-results.json`: reproducible retrospective diagnostic and initial pilot results.
-- `public/sitemap.xml`, `public/robots.txt`: crawl discovery for the canonical Overview, Hero Meta and Live Scouting pages on `deadstats.ahsenjauhar.workers.dev`.
+- `public/sitemap.xml`, `public/robots.txt`: crawl discovery for the canonical Overview, Hero Meta and Live Scouting pages on `deadstats.org`.
 
 - `public/css/deadlock-theme.css`: shared visual theme (period-style headings, squared panels, team accents and report stamps), loaded after the base styles.
 - `public/images/tracker-seal.svg`: the original emblem, used for the favicon and 404 page.
