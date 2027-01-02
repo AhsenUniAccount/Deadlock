@@ -22,10 +22,10 @@ const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 export const SECURITY_HEADERS = {
   "Content-Security-Policy": [
     "default-src 'self'",
-    "script-src 'self' https://challenges.cloudflare.com",
+    "script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
     "style-src 'self'",
     "img-src 'self' data: https://assets-bucket.deadlock-api.com https://*.steamstatic.com https://steamcdn-a.akamaihd.net",
-    "connect-src 'self' https://api.deadlock-api.com https://challenges.cloudflare.com",
+    "connect-src 'self' https://api.deadlock-api.com https://challenges.cloudflare.com https://cloudflareinsights.com",
     "frame-src https://challenges.cloudflare.com",
     "font-src 'self'",
     "object-src 'none'",

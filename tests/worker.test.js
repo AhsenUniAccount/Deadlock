@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { applyPreviewTags, trimHero } from "../worker/index.js";
+import { readFile } from "node:fs/promises";
+import worker, { applyPreviewTags, trimHero, SECURITY_HEADERS } from "../worker/index.js";
 
 // The Worker is exercised end to end with fetch mocked for both the Deadlock
 // API and the Anthropic API, so no network or API key is needed.
@@ -282,6 +283,14 @@ test("every Worker response carries the security headers", async () => {
     assert.match(response.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
     assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
   }
+});
+
+test("static files and Worker responses share one security policy that allows Cloudflare Web Analytics", async () => {
+  const headers = await readFile(new URL("../public/_headers", import.meta.url), "utf8");
+  const policy = SECURITY_HEADERS["Content-Security-Policy"];
+  assert.equal(/Content-Security-Policy: (.*)/.exec(headers)[1].trim(), policy);
+  assert.match(policy, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(policy, /connect-src [^;]*https:\/\/cloudflareinsights\.com/);
 });
 
 test("trimmed hero catalog keeps names, small icons and card art, and drops the rest", () => {

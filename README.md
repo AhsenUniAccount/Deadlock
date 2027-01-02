@@ -93,7 +93,7 @@ You need [Node.js](https://nodejs.org/) 22 or newer.
 ```sh
 npm install
 npm run dev:offline   # site and Worker at http://127.0.0.1:8787, no Cloudflare account needed
-npm test              # 93 tests: calculations, page behaviour and Worker routes
+npm test              # 94 tests: calculations, page behaviour and Worker routes
 npm run check         # every import, page asset and CSS url() points at a real file
 ```
 
@@ -143,7 +143,7 @@ The optional repository variable `SITE_URL` sets the address for the smoke test 
 
 ## Security and privacy
 
-- **No accounts or tracking:** there are no sign-ins, no cookies and no analytics. Page text from the API and the AI is always inserted as text, never as HTML.
+- **No accounts or ad tracking:** there are no sign-ins and no cookies. Cloudflare Web Analytics counts page views and loading speed without cookies. Page text from the API and the AI is always inserted as text, never as HTML.
 - **AI reviews can't be abused cheaply:** they only accept same-origin JSON requests, require a Cloudflare Turnstile token, and are rate-limited per IP and per day. Per-visitor counts are stored as a salted hash, never the IP itself.
 - **Strict browser security:** a strict Content Security Policy and other security headers apply to every response.
 - **Privacy policy:** what is processed and stored is set out in plain English in the site's [privacy policy](public/privacy.html).
